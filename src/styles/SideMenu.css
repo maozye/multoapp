@@ -1,0 +1,71 @@
+ion-menu ion-toolbar {
+  --background: #ffffff;
+  --min-height: 10dvh;
+}
+
+ion-menu ion-content {
+  --background: #ffffff;
+}
+
+.menu-header-title {
+  font-weight: 800;
+  font-size: 1.8rem;
+  color: var(--ion-color-primary);
+}
+
+.menu-item {
+  --padding-start: 20px;
+  --background: #ffffff;
+  --color: var(--ion-color-dark);
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.menu-item ion-icon {
+  color: var(--ion-color-dark);
+}
+
+.difficulty-slider {
+  padding: 1.2rem 1.5rem 0.5rem;
+}
+
+.difficulty-label {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ion-color-dark);
+  text-transform: uppercase;
+  margin: 0 0 0.25rem;
+}
+
+.difficulty-stops {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ion-color-medium);
+  margin-top: -4px;
+}
+
+ion-accordion-group {
+  background: #ffffff;
+}
+
+ion-accordion {
+  background: #ffffff;
+}
+
+.accordion-user-list {
+  background: #ffffff;
+  padding: 0;
+}
+
+.menu-item--sub {
+  --padding-start: 36px;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.list-md{
+  background-color: white;
+}

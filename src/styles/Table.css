@@ -1,0 +1,122 @@
+.table-content {
+  --background: #f4f6fd;
+}
+
+.table-page-grid {
+  /* padding-top: 1dvh; */
+}
+
+.table-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ion-color-dark);
+  text-align: center;
+  /* margin-bottom: 8px; */
+}
+
+.table-subtitle {
+  margin: 0;
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.question-card {
+  --background: #f4f6fd;
+  border-radius: 20px;
+  box-shadow: none;
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.question-text {
+  font-size: 3rem !important;
+  font-weight: 800;
+  text-align: center;
+  color: var(--ion-color-dark);
+  margin: 16px 0;
+  letter-spacing: 2px;
+}
+
+/* Timer ring */
+.ring-container {
+  position: relative;
+  width: 320px;
+  height: 320px;
+}
+
+.timer-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #e0e4f5;
+  stroke-width: 7;
+}
+
+.ring-progress {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dashoffset: 0;
+  animation: countdown 5s linear forwards;
+}
+
+@keyframes countdown {
+  0%   { stroke-dashoffset: 0;      stroke: var(--ion-color-primary); }
+  60%  {                             stroke: var(--ion-color-primary); }
+  80%  {                             stroke: var(--ion-color-warning); }
+  100% { stroke-dashoffset: 983.4;  stroke: var(--ion-color-danger);  }
+}
+
+/* Buttons inside the ring */
+.ring-buttons {
+  position: absolute;
+  top: 50px;
+  left: 50px;
+  right: 50px;
+  bottom: 50px;
+  --ion-grid-padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.answer-btn {
+  --border-radius: 12px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  aspect-ratio: 1;
+  margin: 4px;
+  width: 100%;
+}
+
+.toggle-btn {
+  --border-radius: 16px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  height: 60px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.streak-counter {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 8px 0 0;
+  letter-spacing: 1px;
+}
+
+.test-btn {
+  --border-radius: 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  height: 56px;
+  margin-top: 32px;
+}

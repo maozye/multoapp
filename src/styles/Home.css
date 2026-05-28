@@ -1,0 +1,90 @@
+.home-content {
+  --background: #f8f9ff;
+}
+
+/* ── Hero ── */
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1.5rem 2rem;
+  text-align: center;
+  gap: 0;
+  justify-content: flex-start;
+}
+
+.hero-illustration {
+  width: 100% !important; 
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.hero-math-badges {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+
+.math-badge {
+  width: 6dvh;
+  height: 6dvh;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.math-badge.blue   { background: #e0f0ff; color: #3b82f6; }
+.math-badge.purple { background: #ede9fe; color: #8b5cf6; }
+.math-badge.pink   { background: #fce7f3; color: #ec4899; }
+.math-badge.yellow { background: #fef9c3; color: #eab308; }
+
+.hero-title {
+  font-size: clamp(2.2rem, 7vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #111827;
+  margin: 0 0 1rem;
+  letter-spacing: -1px;
+}
+
+.hero-title span {
+  color: var(--ion-color-primary);
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: #6b7280;
+  margin: 0 0 2.5rem;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.cta-btn {
+  --border-radius: 18px;
+  --padding-top: 18px;
+  --padding-bottom: 18px;
+  --padding-start: 2.5rem;
+  --padding-end: 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  margin-bottom: 1rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* ── Footer ── */
+.home-footer ion-toolbar {
+  --background: #ffffff;
+  --border-color: transparent;
+  border-top: 1px solid #f0f0f5;
+}
+
+.footer-text {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  text-align: center;
+}

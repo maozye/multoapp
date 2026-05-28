@@ -1,0 +1,36 @@
+.add-user-content {
+  --background: #ffffff;
+}
+
+.add-user-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2rem 1.5rem 1.5rem;
+}
+
+.add-user-prompt {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ion-color-dark);
+  margin: 0;
+  text-align: center;
+}
+
+.add-user-input {
+  --background: #f4f6fd;
+  --color: var(--ion-color-dark);
+  --placeholder-color: #9ca3af;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  font-size: 1.5rem;
+}
+
+.add-user-btn {
+  --border-radius: 14px;
+  font-weight: 700;
+  font-size: 1rem;
+}

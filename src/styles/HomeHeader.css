@@ -1,0 +1,18 @@
+.home-toolbar {
+  --background: #ffffff;
+  --border-color: transparent;
+  --min-height: 10dvh;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+.header-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header-logo {
+  height: 6dvh;
+  width: auto;
+  object-fit: contain;
+}
