@@ -22,11 +22,11 @@ export function useUsers() {
   };
 
   const removeUser = (id: string) => {
-    updateDB({
-      ...db,
-      users: db.users.filter(u => u.id !== id),
-      activeUserId: db.activeUserId === id ? null : db.activeUserId,
-    });
+    const remaining = db.users.filter(u => u.id !== id);
+    const activeUserId = db.activeUserId === id
+      ? (remaining[0]?.id ?? null)
+      : db.activeUserId;
+    updateDB({ ...db, users: remaining, activeUserId });
   };
 
   const setActiveUser = (user: User) => {

@@ -6,6 +6,8 @@ import {
   IonTitle,
   IonButton,
   IonText,
+  IonRefresher,
+  IonRefresherContent,
 } from '@ionic/react';
 import { useState } from 'react';
 import { useIonRouter } from '@ionic/react';
@@ -42,7 +44,10 @@ const Home: React.FC = () => {
       <IonPage id="home-main">
         <HomeHeader />
 
-        <IonContent className="home-content" scrollY={false}>
+        <IonContent className="home-content" scrollY={true}>
+          <IonRefresher slot="fixed" onIonRefresh={e => e.detail.complete()}>
+            <IonRefresherContent />
+          </IonRefresher>
           <div className="home-hero">
             <img src={appIllustration} alt="" className="hero-illustration" />
 

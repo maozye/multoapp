@@ -1,3 +1,9 @@
+ion-app {
+  max-width: 430px;
+  max-height: 932px;
+  margin: 0 auto;
+}
+
 :root {
   /* Primary — soft periwinkle blue */
   --ion-color-primary: #7b9cf0;

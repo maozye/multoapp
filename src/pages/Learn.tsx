@@ -43,13 +43,15 @@ const Learn: React.FC = () => {
             </IonCol>
           </IonRow>
 
-          <IonRow className="ion-justify-content-center">
-            <IonCol size="auto">
-              <IonButton color="danger" fill="clear" onClick={resetProgress}>
-                [DEV] Reset Progress
-              </IonButton>
-            </IonCol>
-          </IonRow>
+          {import.meta.env.DEV && (
+            <IonRow className="ion-justify-content-center">
+              <IonCol size="auto">
+                <IonButton color="danger" fill="clear" onClick={resetProgress}>
+                  [DEV] Reset Progress
+                </IonButton>
+              </IonCol>
+            </IonRow>
+          )}
 
           <IonRow className="ion-justify-content-center">
             <IonCol sizeSm="6" sizeMd="4">

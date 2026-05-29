@@ -18,8 +18,8 @@
 }
 
 .add-user-input {
-  --background: #f4f6fd;
-  --color: var(--ion-color-dark);
+  --background: #e8e8e8 !important;
+  --color: var(--ion-color-dark) !important;
   --placeholder-color: #9ca3af;
   --border-radius: 12px;
   --padding-start: 16px;

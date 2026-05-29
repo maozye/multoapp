@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   IonMenu,
   IonHeader,
@@ -14,8 +15,9 @@ import {
   IonAccordion,
   IonAccordionGroup,
   IonRange,
+  IonAlert,
 } from '@ionic/react';
-import { closeOutline, addCircleOutline, peopleOutline, logoReddit } from 'ionicons/icons';
+import { closeOutline, addCircleOutline, peopleOutline, logoReddit, trashOutline } from 'ionicons/icons';
 import { useUsers, User } from '../hooks/useUsers';
 import { useDifficulty } from '../hooks/useDifficulty';
 import '../styles/SideMenu.css';
@@ -26,8 +28,9 @@ interface Props {
 }
 
 const SideMenu: React.FC<Props> = ({ activeUser, onAddUser }) => {
-  const { users, setActiveUser } = useUsers();
+  const { users, setActiveUser, removeUser } = useUsers();
   const { sliderValue, setSliderValue } = useDifficulty();
+  const [pendingDelete, setPendingDelete] = useState<User | null>(null);
 
   return (
     <IonMenu contentId="home-main" side="start">
@@ -48,12 +51,14 @@ const SideMenu: React.FC<Props> = ({ activeUser, onAddUser }) => {
       <IonContent>
         <IonList lines="full">
           {users.length <= 1 ? (
-            <IonMenuToggle autoHide={false}>
-              <IonItem button className="menu-item" onClick={onAddUser}>
-                <IonIcon slot="start" icon={addCircleOutline} />
-                <IonLabel>Add User</IonLabel>
-              </IonItem>
-            </IonMenuToggle>
+            users.length < 5 && (
+              <IonMenuToggle autoHide={false}>
+                <IonItem button className="menu-item" onClick={onAddUser}>
+                  <IonIcon slot="start" icon={addCircleOutline} />
+                  <IonLabel>Add User</IonLabel>
+                </IonItem>
+              </IonMenuToggle>
+            )
           ) : (
             <IonAccordionGroup>
               <IonAccordion value="select-user">
@@ -63,17 +68,25 @@ const SideMenu: React.FC<Props> = ({ activeUser, onAddUser }) => {
                 </IonItem>
                 <IonList slot="content" lines="none" className="accordion-user-list">
                   {users.map(user => (
-                    <IonMenuToggle key={user.id} autoHide={false}>
-                      <IonItem button className="menu-item menu-item--sub" onClick={() => setActiveUser(user)}>
-                        <IonIcon slot="start" icon={logoReddit} />
-                        <IonLabel>{user.name}</IonLabel>
-                      </IonItem>
-                    </IonMenuToggle>
+                    <IonItem key={user.id} className="menu-item menu-item--sub">
+                      <IonIcon slot="start" icon={logoReddit} />
+                      <IonLabel onClick={() => setActiveUser(user)} style={{ cursor: 'pointer' }}>{user.name}</IonLabel>
+                      <IonButton
+                        slot="end"
+                        fill="clear"
+                        color="danger"
+                        onClick={e => { e.stopPropagation(); setPendingDelete(user); }}
+                      >
+                        <IonIcon slot="icon-only" icon={trashOutline} />
+                      </IonButton>
+                    </IonItem>
                   ))}
-                  <IonItem button className="menu-item menu-item--sub" onClick={onAddUser}>
-                    <IonIcon slot="start" icon={addCircleOutline} />
-                    <IonLabel>Add User</IonLabel>
-                  </IonItem>
+                  {users.length < 5 && (
+                    <IonItem button className="menu-item menu-item--sub" onClick={onAddUser}>
+                      <IonIcon slot="start" icon={addCircleOutline} />
+                      <IonLabel>Add User</IonLabel>
+                    </IonItem>
+                  )}
                 </IonList>
               </IonAccordion>
             </IonAccordionGroup>
@@ -99,6 +112,16 @@ const SideMenu: React.FC<Props> = ({ activeUser, onAddUser }) => {
           </div>
         </div>
       </IonContent>
+      <IonAlert
+        isOpen={pendingDelete !== null}
+        header="Are you sure?"
+        message="All user progress will be deleted."
+        buttons={[
+          { text: 'Cancel', role: 'cancel', handler: () => setPendingDelete(null) },
+          { text: 'Delete', role: 'destructive', handler: () => { removeUser(pendingDelete!.id); setPendingDelete(null); } },
+        ]}
+        onDidDismiss={() => setPendingDelete(null)}
+      />
     </IonMenu>
   );
 };
