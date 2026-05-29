@@ -1,3 +1,9 @@
+@media (min-width: 700px) {
+  ion-menu {
+    --min-width: 40%;
+  }
+}
+
 ion-menu ion-toolbar {
   --background: #ffffff;
   --min-height: 10dvh;

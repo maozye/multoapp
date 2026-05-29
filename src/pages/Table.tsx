@@ -244,14 +244,14 @@ const Table: React.FC = () => {
             <IonCol size="auto">
               <IonText color="medium">
                 <p className="table-subtitle">
-                  Tap the right answer before time runs out!
+                  Tap the right answer<br />before time runs out!
                 </p>
               </IonText>
             </IonCol>
           </IonRow>
 
           <IonRow className="ion-justify-content-center">
-            <IonCol sizeXs="8" sizeSm="5" sizeMd="3">
+            <IonCol>
               <IonButton
                 expand="block"
                 color={active ? 'danger' : 'success'}
@@ -267,7 +267,7 @@ const Table: React.FC = () => {
           {active && (
             <>
               <IonRow className="ion-justify-content-center">
-                <IonCol sizeXs="10" sizeSm="6" sizeMd="4">
+                <IonCol>
                   <IonCard className="question-card">
                     <IonCardContent>
                       <IonText>
@@ -340,14 +340,14 @@ const Table: React.FC = () => {
               )}
 
               <IonRow className="ion-justify-content-center">
-                <IonCol sizeXs="10" sizeSm="6" sizeMd="4">
+                <IonCol>
                   <IonButton
                     expand="block"
                     color="success"
                     className="test-btn"
                     onClick={() => setQuizOpen(true)}
                   >
-                    Feeling ready? Test yourself! 🚀
+                    Feeling ready?<br />Test yourself! 🚀
                   </IonButton>
                 </IonCol>
               </IonRow>

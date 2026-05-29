@@ -54,7 +54,7 @@ const Learn: React.FC = () => {
           )}
 
           <IonRow className="ion-justify-content-center">
-            <IonCol sizeSm="6" sizeMd="4">
+            <IonCol size="8">
               <IonGrid className="table-grid">
                 <IonRow>
                   {TABLES.map((n) => {

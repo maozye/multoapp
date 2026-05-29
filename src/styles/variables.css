@@ -3,8 +3,8 @@ html {
 }
 
 ion-app {
-  max-width: 430px;
-  max-height: 932px;
+  /* max-width: calc(430 * var(--px)); */
+  /* max-height: 932px; */
   margin: 0 auto;
 }
 
