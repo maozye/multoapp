@@ -93,7 +93,7 @@ const Table: React.FC = () => {
   const n = parseInt(table.replace('X', ''), 10);
   const valid = [2, 3, 4, 5, 6, 7, 8, 9, 10].includes(n);
 
-  const { isUnlocked, completeTable } = useProgress();
+  const { isUnlocked } = useProgress();
   const { timerMs } = useDifficulty();
   const { successGif, failGif } = useGifs();
   const [active, setActive] = useState(false);
@@ -287,8 +287,7 @@ const Table: React.FC = () => {
                     <svg
                       key={questionKey}
                       className="timer-svg"
-                      width={RING_SIZE}
-                      height={RING_SIZE}
+                      viewBox={`0 0 ${RING_SIZE} ${RING_SIZE}`}
                     >
                       <circle
                         cx={RING_SIZE / 2}
@@ -379,7 +378,6 @@ const Table: React.FC = () => {
           setQuizOpen(false);
           router.push(n < 10 ? `/X${n + 1}` : '/learn');
         }}
-        completeTable={completeTable}
       />
     </IonPage>
   );

@@ -31,7 +31,7 @@
   font-size: 1.8rem;
   font-weight: 700;
   aspect-ratio: 1;
-  margin: 4px 0;
+  margin: calc(4 * var(--px)) 0;
   width: 100%;
 }
 

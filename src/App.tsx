@@ -43,7 +43,7 @@ setupIonicReact();
 const App: React.FC = () => {
   useEffect(() => { initDB(); }, []);
 
-  return (
+return (
     <DBProvider>
       <IonApp>
         <IonReactRouter>

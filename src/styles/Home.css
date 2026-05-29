@@ -14,21 +14,21 @@
 }
 
 .hero-illustration {
-  width: 100% !important; 
+  width: 100% !important;
   height: auto;
   margin-bottom: 1.5rem;
 }
 
 .hero-math-badges {
   display: flex;
-  gap: 12px;
+  gap: calc(12 * var(--px));
   margin-bottom: 2.5rem;
 }
 
 .math-badge {
   width: 6dvh;
   height: 6dvh;
-  border-radius: 16px;
+  border-radius: calc(16 * var(--px));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -42,12 +42,12 @@
 .math-badge.yellow { background: #fef9c3; color: #eab308; }
 
 .hero-title {
-  font-size: clamp(2.2rem, 7vw, 3.2rem);
+  font-size: 2.5rem;
   font-weight: 900;
   line-height: 1.1;
   color: #111827;
   margin: 0 0 1rem;
-  letter-spacing: -1px;
+  letter-spacing: calc(-1 * var(--px));
 }
 
 .hero-title span {
@@ -58,29 +58,29 @@
   font-size: 1.05rem;
   color: #6b7280;
   margin: 0 0 2.5rem;
-  max-width: 280px;
+  max-width: calc(280 * var(--px));
   line-height: 1.5;
 }
 
 .cta-btn {
-  --border-radius: 18px;
-  --padding-top: 18px;
-  --padding-bottom: 18px;
+  --border-radius: calc(18 * var(--px));
+  --padding-top: calc(18 * var(--px));
+  --padding-bottom: calc(18 * var(--px));
   --padding-start: 2.5rem;
   --padding-end: 2.5rem;
   font-size: 1.1rem;
   font-weight: 700;
-  letter-spacing: 0.2px;
+  letter-spacing: calc(0.2 * var(--px));
   margin-bottom: 1rem;
   width: 100%;
-  max-width: 320px;
+  max-width: calc(320 * var(--px));
 }
 
 /* ── Footer ── */
 .home-footer ion-toolbar {
   --background: #ffffff;
   --border-color: transparent;
-  border-top: 1px solid #f0f0f5;
+  border-top: calc(1 * var(--px)) solid #f0f0f5;
 }
 
 .footer-text {

@@ -11,21 +11,20 @@
   font-weight: 700;
   color: var(--ion-color-dark);
   text-align: center;
-  /* margin-bottom: 8px; */
 }
 
 .table-subtitle {
   margin: 0;
   font-size: 1.5rem;
   text-align: center;
-  margin-bottom: 8px;
+  margin-bottom: calc(8 * var(--px));
 }
 
 .question-card {
   --background: #f4f6fd;
-  border-radius: 20px;
+  border-radius: calc(20 * var(--px));
   box-shadow: none;
-  margin-top: 4px;
+  margin-top: calc(4 * var(--px));
   margin-bottom: 0;
 }
 
@@ -34,21 +33,23 @@
   font-weight: 800;
   text-align: center;
   color: var(--ion-color-dark);
-  margin: 16px 0;
-  letter-spacing: 2px;
+  margin: calc(16 * var(--px)) 0;
+  letter-spacing: calc(2 * var(--px));
 }
 
 /* Timer ring */
 .ring-container {
   position: relative;
-  width: 320px;
-  height: 320px;
+  width: calc(320 * var(--px));
+  height: calc(320 * var(--px));
 }
 
 .timer-svg {
   position: absolute;
   top: 0;
   left: 0;
+  width: 100%;
+  height: 100%;
   transform: rotate(-90deg);
   pointer-events: none;
 }
@@ -77,31 +78,31 @@
 /* Buttons inside the ring */
 .ring-buttons {
   position: absolute;
-  top: 50px;
-  left: 50px;
-  right: 50px;
-  bottom: 50px;
+  top: calc(50 * var(--px));
+  left: calc(50 * var(--px));
+  right: calc(50 * var(--px));
+  bottom: calc(50 * var(--px));
   --ion-grid-padding: 0;
   display: flex;
   align-items: center;
 }
 
 .answer-btn {
-  --border-radius: 12px;
+  --border-radius: calc(12 * var(--px));
   font-size: 1.4rem;
   font-weight: 700;
   aspect-ratio: 1;
-  margin: 4px;
+  margin: calc(4 * var(--px));
   width: 100%;
 }
 
 .toggle-btn {
-  --border-radius: 16px;
+  --border-radius: calc(16 * var(--px));
   font-size: 1.5rem;
   font-weight: 700;
-  height: 60px;
-  letter-spacing: 3px;
-  margin-top: 8px;
+  height: calc(60 * var(--px));
+  letter-spacing: calc(3 * var(--px));
+  margin-top: calc(8 * var(--px));
   margin-bottom: 0;
 }
 
@@ -109,14 +110,14 @@
   font-size: 1.4rem;
   font-weight: 700;
   text-align: center;
-  margin: 8px 0 0;
-  letter-spacing: 1px;
+  margin: calc(8 * var(--px)) 0 0;
+  letter-spacing: calc(1 * var(--px));
 }
 
 .test-btn {
-  --border-radius: 16px;
+  --border-radius: calc(16 * var(--px));
   font-size: 1.25rem;
   font-weight: 600;
-  height: 56px;
-  margin-top: 32px;
+  height: calc(56 * var(--px));
+  margin-top: calc(32 * var(--px));
 }

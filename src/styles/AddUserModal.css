@@ -21,16 +21,16 @@
   --background: #e8e8e8 !important;
   --color: var(--ion-color-dark) !important;
   --placeholder-color: #9ca3af;
-  --border-radius: 12px;
-  --padding-start: 16px;
-  --padding-end: 16px;
-  --padding-top: 12px;
-  --padding-bottom: 12px;
+  --border-radius: calc(12 * var(--px));
+  --padding-start: calc(16 * var(--px));
+  --padding-end: calc(16 * var(--px));
+  --padding-top: calc(12 * var(--px));
+  --padding-bottom: calc(12 * var(--px));
   font-size: 1.5rem;
 }
 
 .add-user-btn {
-  --border-radius: 14px;
+  --border-radius: calc(14 * var(--px));
   font-weight: 700;
   font-size: 1rem;
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   IonModal,
   IonContent,
@@ -15,6 +15,7 @@ import {
 import { closeOutline } from 'ionicons/icons';
 import Confetti from 'react-confetti';
 import { useDifficulty } from '../hooks/useDifficulty';
+import { useProgress } from '../hooks/useProgress';
 import '../styles/QuizModal.css';
 const RING_SIZE = 320;
 const RING_STROKE = 7;
@@ -109,11 +110,21 @@ interface Props {
   n: number;
   onDismiss: () => void;
   onComplete: () => void;
-  completeTable: (n: number) => void;
 }
 
-const QuizModal: React.FC<Props> = ({ isOpen, n, onDismiss, onComplete, completeTable }) => {
+function formatTime(ms: number): string {
+  const s = ms / 1000;
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  if (m === 0) return `${rem.toFixed(1)}s`;
+  return `${m}:${rem < 10 ? '0' : ''}${rem.toFixed(0)}`;
+}
+
+const QuizModal: React.FC<Props> = ({ isOpen, n, onDismiss, onComplete }) => {
   const { timerMs } = useDifficulty();
+  const { savePerfectQuiz, getQuizBestTimes } = useProgress();
+  const startTimeRef = useRef<number>(0);
+  const bestTimes = getQuizBestTimes(n);
   const [phase, setPhase] = useState<'playing' | 'results'>('playing');
   const [questions, setQuestions] = useState<QuizQuestion[]>(() => buildQuizQuestions(n));
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -134,6 +145,7 @@ const QuizModal: React.FC<Props> = ({ isOpen, n, onDismiss, onComplete, complete
     setBlinkOn(false);
     setQuestionKey(k => k + 1);
     setTimerKey(k => k + 1);
+    startTimeRef.current = Date.now();
   }, [n]);
 
   useEffect(() => {
@@ -169,12 +181,12 @@ const QuizModal: React.FC<Props> = ({ isOpen, n, onDismiss, onComplete, complete
         const newCount = correctCount + 1;
         setCorrectCount(newCount);
         if (currentIndex + 1 >= QUIZ_LENGTH && newCount === QUIZ_LENGTH) {
-          completeTable(n);
+          savePerfectQuiz(n, Date.now() - startTimeRef.current);
         }
         setTimeout(advanceQuestion, 800);
       }
     },
-    [timedOut, picked, question, advanceQuestion, correctCount, currentIndex, completeTable, n]
+    [timedOut, picked, question, advanceQuestion, correctCount, currentIndex, n, savePerfectQuiz]
   );
 
   useEffect(() => {
@@ -254,8 +266,7 @@ const QuizModal: React.FC<Props> = ({ isOpen, n, onDismiss, onComplete, complete
                   <svg
                     key={questionKey}
                     className="quiz-timer-svg"
-                    width={RING_SIZE}
-                    height={RING_SIZE}
+                    viewBox={`0 0 ${RING_SIZE} ${RING_SIZE}`}
                   >
                     <circle
                       cx={RING_SIZE / 2}
@@ -328,6 +339,29 @@ const QuizModal: React.FC<Props> = ({ isOpen, n, onDismiss, onComplete, complete
                     : 'Correct answers. Keep practicing!'}
                 </p>
               </IonText>
+
+              {bestTimes.length > 0 && (
+                <div className="quiz-podium">
+                  <p className="quiz-podium-title">🏆 Best Times</p>
+                  <div className="quiz-podium-bars">
+                    <div className="podium-place">
+                      <span className="podium-medal">🥈</span>
+                      <span className="podium-time">{bestTimes[1] ? formatTime(bestTimes[1]) : '—'}</span>
+                      <div className="podium-bar podium-bar--second" />
+                    </div>
+                    <div className="podium-place">
+                      <span className="podium-medal">🥇</span>
+                      <span className="podium-time">{bestTimes[0] ? formatTime(bestTimes[0]) : '—'}</span>
+                      <div className="podium-bar podium-bar--first" />
+                    </div>
+                    <div className="podium-place">
+                      <span className="podium-medal">🥉</span>
+                      <span className="podium-time">{bestTimes[2] ? formatTime(bestTimes[2]) : '—'}</span>
+                      <div className="podium-bar podium-bar--third" />
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {!perfect && (
                 <IonButton

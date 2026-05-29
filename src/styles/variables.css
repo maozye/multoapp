@@ -1,3 +1,7 @@
+html {
+  font-size: calc(100svh / 58.25);
+}
+
 ion-app {
   max-width: 430px;
   max-height: 932px;
@@ -5,6 +9,7 @@ ion-app {
 }
 
 :root {
+  --px: calc(100svh / 932);
   /* Primary — soft periwinkle blue */
   --ion-color-primary: #7b9cf0;
   --ion-color-primary-rgb: 123, 156, 240;

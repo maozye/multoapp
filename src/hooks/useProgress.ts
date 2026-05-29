@@ -36,5 +36,25 @@ export function useProgress() {
     });
   };
 
-  return { completed, isUnlocked, completeTable, resetProgress };
+  const savePerfectQuiz = (tableN: number, timeMs: number) => {
+    if (!activeUser) return;
+    const updatedCompleted = activeUser.completedTables.includes(tableN)
+      ? activeUser.completedTables
+      : [...activeUser.completedTables, tableN];
+    const existingTimes: number[] = activeUser.quizBestTimes?.[tableN] ?? [];
+    const top3 = [...existingTimes, timeMs].sort((a, b) => a - b).slice(0, 3);
+    updateDB({
+      ...db,
+      users: db.users.map(u =>
+        u.id === activeUser.id
+          ? { ...u, completedTables: updatedCompleted, quizBestTimes: { ...u.quizBestTimes, [tableN]: top3 } }
+          : u
+      ),
+    });
+  };
+
+  const getQuizBestTimes = (tableN: number): number[] =>
+    activeUser?.quizBestTimes?.[tableN] ?? [];
+
+  return { completed, isUnlocked, completeTable, resetProgress, savePerfectQuiz, getQuizBestTimes };
 }

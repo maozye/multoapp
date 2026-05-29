@@ -9,6 +9,7 @@ export interface UserRecord {
   name: string;
   completedTables: number[];
   difficulty: Difficulty;
+  quizBestTimes?: Record<number, number[]>;
 }
 
 export interface AppDB {
